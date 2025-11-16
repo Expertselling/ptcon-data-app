@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - PT Data Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (getCurrentUser()) {
+                window.location.href = 'index.html';
+                return;
+            }
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = this.username.value.trim();
+                const fullName = this.fullName.value.trim();
+                const password = this.password.value;
+                const confirmPassword = this.confirmPassword.value;
+                if (!username || !fullName || !password || !confirmPassword) {
+                    alert('All fields are required.');
+                    return;
+                }
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match.');
+                    return;
+                }
+                if (registerUser(username, fullName, password)) {
+                    alert('Registration successful.');
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Username already exists.');
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Property Team Data Portal</h1>
+    </header>
+    <main>
+        <h2>Register</h2>
+        <form id="register-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Register</button>
+            <a class="btn btn-secondary" href="login.html">Login</a>
+        </form>
+    </main>
+</body>
+</html>
